@@ -25,12 +25,6 @@ function createApp(database: Database) {
     res.json({ cost });
   });
 
-  function convert(date: Date | undefined) {
-    if (date instanceof Date) {
-      return (date as any).toTemporalInstant().toZonedDateTimeISO("UTC").toPlainDate();
-    } else return undefined;
-  }
-
   function parseDate(dateString: string | undefined): Temporal.PlainDate | undefined {
     if (dateString) {
       return Temporal.PlainDate.from(dateString);
