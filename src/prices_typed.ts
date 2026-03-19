@@ -94,6 +94,7 @@ function createApp(database: Database) {
       let date2 = convert(date);
       if (
         date &&
+        date2.equals(holiday2) &&
         date.getFullYear() === holiday.getFullYear() &&
         date.getMonth() === holiday.getMonth() &&
         date.getDate() === holiday.getDate()
