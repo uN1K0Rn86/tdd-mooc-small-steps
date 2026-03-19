@@ -91,9 +91,8 @@ function createApp(database: Database) {
     const holidays = database.getHolidays();
     for (let row of holidays) {
       let holiday = Temporal.PlainDate.from(row.holiday);
-      let holiday2 = holiday;
       let date2 = convert(date);
-      if (date2.equals(holiday2)) {
+      if (date2.equals(holiday)) {
         return true;
       }
     }
